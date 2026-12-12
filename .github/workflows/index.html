@@ -1,0 +1,87 @@
+<DOCTYPE html>
+    <html lang="en">
+    
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewpoint" content="width=device-width,initial-scale=1.0">
+            <title>Form Validation</title>
+        </head>
+
+            <body style="background-color:azure ;">
+            <form id="myform" onsubmit="return validateForm()"
+                <h2><b><mark>STUDENT REGISTRATION FORM</mark></b></h2><br>
+                <label  for="name">Full Name:</label><br>
+                
+        <input type="text" id="name" name="name"><br></br>
+                <br>
+                <label for="Email">Email</label> <br> 
+                <input type="email" id="email"  name="email">
+                <br>
+                <label for="zipcode">Zipcode:</label><br>
+                <input type="text" id="zipcode" name="zipcode"><br><br>
+                <label for="country">Country:</label><br>
+                <select id="country" name="country">
+                    <option value="">Select a country</option>
+                 <option value="US">United States</option>
+                  <option value="IN">India </option>
+            <option value="UK">United Kingdom</option>
+            <option value="CA">Canada</option>
+            </select><br><br>
+                <label for="moblie">Moblie Number</label><br>
+                <input type="text" id="moblie" name="moblie"><br>
+                <input type="submit" value="Submit">
+        </form>
+        <script>
+           function validateForm() {
+
+    // Name Validation
+    var name = document.getElementById("name").value;
+
+    if (name.trim() == "") {
+        alert("Please enter your full name");
+        return false;
+    }
+
+    // Email Validation
+    var email = document.getElementById("email").value;
+    var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!email.match(emailPattern)) {
+        alert("Please enter a valid email address");
+        return false;
+    }
+
+    // Zip Code Validation
+    var zipcode = document.getElementById("zipcode").value;
+    var zipcodePattern = /^\d{6}$/;
+
+    if (!zipcode.match(zipcodePattern)) {
+        alert("Please enter a valid zip code");
+        return false;
+    }
+
+    // Country Validation
+    var country = document.getElementById("country").value;
+
+    if (country == "") {
+        alert("Please select a country");
+        return false;
+    }
+
+    // Mobile Number Validation
+    var moblie = document.getElementById("moblie").value;
+    var mobliePattern = /^[0-9]{10}$/;
+
+    if (!moblie.match(mobliePattern)) {
+        alert("Please enter a valid mobile number");
+        return false;
+    }
+
+    // If all validations pass
+    alert("Form submitted successfully!");
+    return true;
+}
+        </script>
+       
+        </body>
+        </html>
